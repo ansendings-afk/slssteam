@@ -5,7 +5,23 @@
 
 pkgname=slssteam-bin
 _upstream="AceSLS/SLSsteam"
-_asset="SLSsteam-Arch-release-x86_64.pkg.tar.zst"
+
+# Upstream renamed the Arch asset in the 20261202213223 release (old name
+# first, then the new one). Probe both so a future rename only needs a new
+# candidate here instead of a broken build.
+for _candidate in \
+	"SLSsteam-x86_64-Archlinux-release.pkg.tar.zst" \
+	"SLSsteam-Arch-release-x86_64.pkg.tar.zst"
+do
+	if curl -fsSLI --max-time 60 \
+		"https://github.com/${_upstream}/releases/latest/download/${_candidate}" \
+		>/dev/null 2>&1
+	then
+		_asset="$_candidate"
+		break
+	fi
+done
+[ -n "$_asset" ] || { echo "Could not locate the Arch release asset." >&2; exit 1; }
 
 _tag="$(curl -fsSLI --max-time 60 "https://github.com/${_upstream}/releases/latest" 2>/dev/null \
         | sed -n 's|^[Ll]ocation: .*/tag/\(.*\)|\1|p' | tr -d '\r' | tail -n1)"

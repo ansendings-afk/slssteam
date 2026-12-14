@@ -43,6 +43,9 @@ jobs:
 
       - name: Build package
         run: |
+          # build.sh passes --nodeps: the PKGBUILD declares steam (multilib,
+          # commented out in this image) and dotnet-runtime, but the package is
+          # only a repack of an upstream tarball and needs no build deps.
           su builder -c "cd $GITHUB_WORKSPACE && ./build.sh"
 
       - name: Commit repository

@@ -31,7 +31,7 @@ for stale in src pkg upstream; do
 done
 
 echo "Building slssteam-bin $latest ..."
-makepkg -f --noconfirm
+makepkg -f --noconfirm --nodeps
 
 built="$(find "$ROOT" -maxdepth 1 -name "slssteam-bin-${latest}-*.pkg.tar.zst" | head -n1)"
 [ -n "$built" ] || { echo "Build produced no package." >&2; exit 1; }
